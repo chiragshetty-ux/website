@@ -1,4 +1,4 @@
-# Yuvexa Landing Page
+# Yuvexa Landing Page.
 
 Marketing site for Yuvexa — an edtech company helping students learn in-demand
 skills, build real projects, and get placement support.
