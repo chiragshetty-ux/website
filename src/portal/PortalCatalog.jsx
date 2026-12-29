@@ -35,24 +35,24 @@ export function PortalCatalog({ student }) {
           </h1>
 
           <p className="portal-intro">
-            Six specialized domains. Each one leads to a curriculum you can work
-            through module by module, with notes, practice briefs, and a place to
-            keep the proof.
+            Ten initial courses across Engineering, Management, BCA, and B.Pharm &amp;
+            Life Sciences—each structured module by module with notes and practice
+            briefs.
           </p>
         </div>
 
         <div className="library-head__stats" aria-label="Library totals">
           <div>
             <strong>{String(portalStats.domains).padStart(2, '0')}</strong>
-            <span>Domains</span>
+            <span>Courses</span>
+          </div>
+          <div>
+            <strong>{String(courseTracks.length).padStart(2, '0')}</strong>
+            <span>Tracks</span>
           </div>
           <div>
             <strong>{portalStats.modules}</strong>
-            <span>Modules</span>
-          </div>
-          <div>
-            <strong>{portalStats.rolePaths}</strong>
-            <span>Role paths</span>
+            <span>Topics</span>
           </div>
         </div>
       </header>
@@ -65,7 +65,7 @@ export function PortalCatalog({ student }) {
             onClick={() => setTrack('all')}
             aria-pressed={track === 'all'}
           >
-            All domains
+            All courses
             <span>{portalCourses.length}</span>
           </button>
           {courseTracks.map((item) => (
@@ -83,15 +83,19 @@ export function PortalCatalog({ student }) {
         </div>
 
         <p className="library-filter__count" aria-live="polite">
-          {String(visibleCourses.length).padStart(2, '0')} domains shown
+          {String(visibleCourses.length).padStart(2, '0')} courses shown
         </p>
       </div>
 
       <div className="library-list">
         {visibleCourses.map((course) => {
           const isOwned = owned.has(course.slug)
-          const pathCount = course.roles.length || course.projects?.length || 0
-          const pathLabel = course.roles.length ? 'Role paths' : 'Projects'
+          const pathCount = course.roles.length || course.projects?.length || course.topics.length
+          const pathLabel = course.roles.length
+            ? 'Role paths'
+            : course.projects?.length
+              ? 'Projects'
+              : 'Track'
 
           return (
             <article className="library-row" key={course.slug}>
@@ -136,12 +140,16 @@ export function PortalCatalog({ student }) {
 
               <dl className="library-row__facts">
                 <div>
-                  <dt>Modules</dt>
+                  <dt>Topics</dt>
                   <dd>{String(course.modules.length).padStart(2, '0')}</dd>
                 </div>
                 <div>
                   <dt>{pathLabel}</dt>
-                  <dd>{String(pathCount).padStart(2, '0')}</dd>
+                  <dd>
+                    {course.roles.length || course.projects?.length
+                      ? String(pathCount).padStart(2, '0')
+                      : course.track}
+                  </dd>
                 </div>
                 <div>
                   <dt>Fee</dt>

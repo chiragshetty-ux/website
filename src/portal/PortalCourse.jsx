@@ -210,46 +210,48 @@ export function PortalCourse({ student, slug }) {
             </ol>
           </section>
 
-          <section className="course-section" id="path" aria-labelledby="path-title">
-            <header className="course-section__head">
-              <div>
-                <p className="portal-kicker">
-                  <span>After the curriculum</span>
-                  <span>{pathLabel}</span>
-                </p>
-                <h2 id="path-title">
-                  Where the work
-                  <em>can lead.</em>
-                </h2>
+          {(course.roles.length > 0 || course.projects?.length > 0) && (
+            <section className="course-section" id="path" aria-labelledby="path-title">
+              <header className="course-section__head">
+                <div>
+                  <p className="portal-kicker">
+                    <span>After the curriculum</span>
+                    <span>{pathLabel}</span>
+                  </p>
+                  <h2 id="path-title">
+                    Where the work
+                    <em>can lead.</em>
+                  </h2>
+                </div>
+              </header>
+
+              <div className="course-path">
+                {course.roles.length > 0 && (
+                  <div className="course-path__block">
+                    <h3>{course.rolesLabel}</h3>
+                    <ul>
+                      {course.roles.map((role) => (
+                        <li key={role}>{role}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {course.projects?.length > 0 && (
+                  <div className="course-path__block">
+                    <h3>{course.projectsLabel}</h3>
+                    <ul className="course-path__list--projects">
+                      {course.projects.map((project) => (
+                        <li key={project}>{project}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
-            </header>
 
-            <div className="course-path">
-              {course.roles.length > 0 && (
-                <div className="course-path__block">
-                  <h3>{course.rolesLabel}</h3>
-                  <ul>
-                    {course.roles.map((role) => (
-                      <li key={role}>{role}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {course.projects?.length > 0 && (
-                <div className="course-path__block">
-                  <h3>{course.projectsLabel}</h3>
-                  <ul className="course-path__list--projects">
-                    {course.projects.map((project) => (
-                      <li key={project}>{project}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            {course.note && <p className="course-note">{course.note}</p>}
-          </section>
+              {course.note && <p className="course-note">{course.note}</p>}
+            </section>
+          )}
         </div>
 
         <aside className="course-buy" aria-label="Course enrollment">

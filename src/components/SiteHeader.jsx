@@ -1,19 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, MenuIcon, UserIcon } from './Icons'
 import { BrandMark, LogoWordmark } from './BrandLogo'
 import { useCurrentStudent } from '../portal/store'
 import { Link, useLocation } from '../router'
 
+let lastIndicator = null
+
 const solutionLinks = [
   {
     href: '/courses',
     label: 'Courses',
-    hint: 'Six specialized career domains',
+    hint: 'Ten specialized courses across 4 tracks',
   },
   {
     href: '/projects',
     label: 'Projects',
-    hint: 'Practical work and portfolio proof',
+    hint: 'Ten industry-oriented project programmes',
   },
   {
     href: '/services',
@@ -39,7 +41,12 @@ export function SiteHeader({
   const hoverOpenedRef = useRef(false)
   const indicatorTargetRef = useRef(null)
   const mobileNavRef = useRef(null)
-  const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false })
+  const [fromPreviousPage] = useState(() => lastIndicator !== null)
+  const [indicator, setIndicator] = useState(() =>
+    lastIndicator
+      ? { ...lastIndicator, visible: true, animated: false }
+      : { left: 0, width: 0, visible: false, animated: false },
+  )
 
   const isHome = pathname === '/'
   const isCourses = pathname === '/courses'
@@ -50,52 +57,106 @@ export function SiteHeader({
   const isWork = pathname === '/work'
   const isAbout = pathname === '/about'
 
-  const showIndicator = (target) => {
+  const getActiveNavLink = useCallback(
+    () => navRef.current?.querySelector('.primary-nav__link.is-active') ?? null,
+    [],
+  )
+
+  const showIndicator = useCallback((target, { animate } = {}) => {
     const nav = navRef.current
     if (!nav || !target) return
     indicatorTargetRef.current = target
     const navRect = nav.getBoundingClientRect()
     const targetRect = target.getBoundingClientRect()
     if (!targetRect.width) return
-    setIndicator({
-      left: targetRect.left - navRect.left,
-      width: targetRect.width,
+    const nextLeft = targetRect.left - navRect.left
+    const nextWidth = targetRect.width
+    lastIndicator = { left: nextLeft, width: nextWidth }
+    setIndicator((prev) => ({
+      left: nextLeft,
+      width: nextWidth,
       visible: true,
-    })
-  }
+      animated: animate ?? prev.animated,
+    }))
+  }, [])
 
-  const hideIndicator = () => {
-    indicatorTargetRef.current = null
-    setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev))
-  }
+  const syncToActive = useCallback(
+    ({ animate } = {}) => {
+      const activeLink = getActiveNavLink()
+      if (activeLink) {
+        showIndicator(activeLink, { animate })
+      } else {
+        indicatorTargetRef.current = null
+        lastIndicator = null
+        setIndicator((prev) =>
+          prev.visible
+            ? { ...prev, visible: false, animated: animate ?? prev.animated }
+            : prev,
+        )
+      }
+    },
+    [getActiveNavLink, showIndicator],
+  )
 
-  useEffect(() => {
+  const prevPathnameRef = useRef(pathname)
+
+  useLayoutEffect(() => {
+    const pathChanged = prevPathnameRef.current !== pathname
+    prevPathnameRef.current = pathname
+
     hoverOpenedRef.current = false
-    indicatorTargetRef.current = null
-    setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev))
     setSolutionOpen(false)
     setMobileOpen(false)
     setMobileSolutionOpen(false)
-  }, [pathname, location.search, location.hash])
+
+    if (pathChanged) {
+      syncToActive({ animate: true })
+    } else if (!fromPreviousPage) {
+      syncToActive()
+    }
+  }, [pathname, location.search, location.hash, fromPreviousPage, syncToActive])
 
   useEffect(() => {
-    const handleResize = () => {
-      const target = indicatorTargetRef.current
-      const nav = navRef.current
-      if (!target || !nav) return
-      const navRect = nav.getBoundingClientRect()
-      const targetRect = target.getBoundingClientRect()
-      if (!targetRect.width) return
-      setIndicator({
-        left: targetRect.left - navRect.left,
-        width: targetRect.width,
-        visible: true,
-      })
+    let innerFrame = 0
+    const frame = window.requestAnimationFrame(() => {
+      if (fromPreviousPage) {
+        setIndicator((prev) => (prev.animated ? prev : { ...prev, animated: true }))
+        innerFrame = window.requestAnimationFrame(() => {
+          syncToActive({ animate: true })
+        })
+      } else {
+        setIndicator((prev) => (prev.animated ? prev : { ...prev, animated: true }))
+      }
+    })
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.cancelAnimationFrame(innerFrame)
+    }
+  }, [fromPreviousPage, syncToActive])
+
+  useEffect(() => {
+    const updatePosition = () => {
+      const target = indicatorTargetRef.current ?? getActiveNavLink()
+      if (target) {
+        showIndicator(target)
+      }
     }
 
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
+    window.addEventListener('resize', updatePosition)
+    document.fonts?.ready?.then(updatePosition)
+
+    const nav = navRef.current
+    let observer
+    if (nav && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(updatePosition)
+      observer.observe(nav)
+    }
+
+    return () => {
+      window.removeEventListener('resize', updatePosition)
+      observer?.disconnect()
+    }
+  }, [getActiveNavLink, showIndicator])
 
   useEffect(() => {
     if (!solutionOpen) return undefined
@@ -170,7 +231,7 @@ export function SiteHeader({
     const nav = navRef.current
     const active = document.activeElement
     if (!nav || !active || !nav.contains(active)) {
-      hideIndicator()
+      syncToActive()
       return
     }
     if (solutionRef.current?.contains(active)) {
@@ -181,12 +242,12 @@ export function SiteHeader({
       showIndicator(active)
       return
     }
-    hideIndicator()
+    syncToActive()
   }
 
   const handleNavBlur = (event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) {
-      hideIndicator()
+      syncToActive()
     }
   }
 
@@ -207,7 +268,11 @@ export function SiteHeader({
         onBlur={handleNavBlur}
       >
         <span
-          className={['primary-nav__indicator', indicator.visible ? 'is-visible' : '']
+          className={[
+            'primary-nav__indicator',
+            indicator.visible ? 'is-visible' : '',
+            indicator.animated ? 'is-animated' : '',
+          ]
             .filter(Boolean)
             .join(' ')}
           aria-hidden="true"
@@ -234,12 +299,14 @@ export function SiteHeader({
             .filter(Boolean)
             .join(' ')}
           ref={solutionRef}
-          onMouseEnter={() => {
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'touch') return
             if (!solutionOpen) hoverOpenedRef.current = true
             setSolutionOpen(true)
             showIndicator(solutionTriggerRef.current)
           }}
-          onMouseLeave={() => {
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'touch') return
             hoverOpenedRef.current = false
             if (!solutionRef.current?.contains(document.activeElement)) {
               setSolutionOpen(false)

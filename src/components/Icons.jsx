@@ -20,6 +20,14 @@ export function ArrowRight({ className = '' }) {
   )
 }
 
+export function ArrowUpRight({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M5.4 14.6 14.4 5.6M6.9 5.5h7.6v7.6" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function ChevronDown({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">

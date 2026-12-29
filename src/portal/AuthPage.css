@@ -4,6 +4,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   min-height: 100vh;
+  min-height: 100dvh;
   background: #fdf8ef;
 }
 
@@ -360,12 +361,10 @@
 .auth-switch a {
   color: #392211;
   font-weight: 600;
-  border-bottom: 1px solid rgba(57, 34, 17, 0.4);
-  transition: border-color 180ms ease;
 }
 
 .auth-switch a:hover {
-  border-color: #392211;
+  color: #1f1206;
 }
 
 .auth-fineprint {

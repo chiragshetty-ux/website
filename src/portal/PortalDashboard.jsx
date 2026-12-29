@@ -254,7 +254,7 @@ export function PortalDashboard({ student }) {
         <section className="dash-recommend" aria-labelledby="recommended-title">
           <header className="portal-section-head">
             <p id="recommended-title">Worth a look</p>
-            <Link href="/portal/courses">All six domains →</Link>
+            <Link href="/portal/courses">All ten courses →</Link>
           </header>
 
           <div className="dash-recommend__grid">

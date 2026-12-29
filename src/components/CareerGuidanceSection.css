@@ -6,7 +6,7 @@
   gap: clamp(48px, 6vw, 100px);
   align-items: start;
   padding-top: clamp(64px, 8vw, 104px);
-  border-top: 1px solid rgba(77, 50, 27, 0.17);
+  border-top: 1px solid rgba(59, 84, 62, 0.2);
   scroll-margin-top: 110px;
 }
 
@@ -19,26 +19,27 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #9a6a44;
+  color: var(--green);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-weight: 700;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
 .career-kicker::before {
-  width: 42px;
-  height: 1px;
+  width: 36px;
+  height: 2px;
   content: '';
-  background: #c29d78;
+  background: var(--green);
+  border-radius: 999px;
 }
 
 .career-title {
   margin-top: 26px;
-  color: #2a1608;
+  color: var(--ink);
   font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
-  font-size: clamp(2.6rem, 3.5vw, 3.5rem);
-  font-weight: 800;
+  font-size: clamp(2.75rem, 3.9vw, 3.85rem);
+  font-weight: 830;
   line-height: 1.01;
   letter-spacing: -0.052em;
 }
@@ -49,18 +50,18 @@
 }
 
 .career-title em {
-  color: #6b4a2f;
+  color: var(--green);
   font-style: normal;
-  font-weight: 260;
-  letter-spacing: -0.058em;
+  font-weight: 830;
+  letter-spacing: -0.052em;
 }
 
 .career-description {
   max-width: 430px;
   margin-top: 24px;
-  color: #63503e;
+  color: var(--ink-soft);
   font-size: clamp(1rem, 1.2vw, 1.12rem);
-  font-weight: 450;
+  font-weight: 470;
   line-height: 1.6;
   letter-spacing: -0.017em;
 }
@@ -70,13 +71,11 @@
   align-items: center;
   gap: 9px;
   margin-top: 26px;
-  padding-bottom: 4px;
-  color: #3a2412;
-  border-bottom: 1px solid rgba(58, 36, 18, 0.35);
+  color: var(--green);
   font-size: 0.97rem;
-  font-weight: 600;
+  font-weight: 660;
   letter-spacing: -0.012em;
-  transition: color 180ms ease, border-color 180ms ease;
+  transition: color 180ms ease;
 }
 
 .career-link svg {
@@ -86,8 +85,7 @@
 }
 
 .career-link:hover {
-  color: #1f1206;
-  border-color: #1f1206;
+  color: var(--green-deep);
 }
 
 .career-link:hover svg {
@@ -104,8 +102,8 @@
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr);
   gap: 16px;
-  padding: 26px 0 30px;
-  border-top: 1px solid rgba(77, 50, 27, 0.2);
+  padding: 28px 0 32px;
+  border-top: 1.5px solid rgba(59, 84, 62, 0.2);
 }
 
 .career-step:first-child {
@@ -115,18 +113,19 @@
 
 .career-step__number {
   padding-top: 5px;
-  color: #a06a44;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  color: var(--green);
+  font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
+  font-size: 12.5px;
+  font-weight: 780;
+  letter-spacing: 0.08em;
 }
 
 .career-step h3 {
   margin: 0;
-  color: #2e1b0b;
+  color: var(--ink);
   font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
-  font-size: clamp(1.3rem, 1.65vw, 1.6rem);
-  font-weight: 700;
+  font-size: clamp(1.35rem, 1.75vw, 1.72rem);
+  font-weight: 780;
   line-height: 1.15;
   letter-spacing: -0.032em;
 }
@@ -134,10 +133,10 @@
 .career-step p {
   max-width: 540px;
   margin-top: 9px;
-  color: #6b5743;
+  color: var(--ink-soft);
   font-size: 15.5px;
-  font-weight: 450;
-  line-height: 1.55;
+  font-weight: 460;
+  line-height: 1.56;
   letter-spacing: -0.015em;
 }
 

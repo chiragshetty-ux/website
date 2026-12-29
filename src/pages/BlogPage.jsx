@@ -173,8 +173,8 @@ export function BlogPage() {
               </h2>
 
               <p className="blog-domains__note">
-                Every note connects back to topics students practise across the six
-                specialized career domains in our catalog.
+                Every note connects back to topics students practise across the ten
+                finalized courses in our catalog.
               </p>
             </div>
 

@@ -41,7 +41,7 @@ const pillars = [
     title: 'Learning Tracks',
     description: 'Job-ready skills, built through practice.',
     detail:
-      'Six specialized career domains—from AI and data to cybersecurity, marketing, and embedded systems—each with focused curriculum topics.',
+      'Ten specialized courses across Engineering, Management, BCA, and B.Pharm & Life Sciences—each built around industry-focused topics.',
     Icon: CodeIcon,
   },
   {
