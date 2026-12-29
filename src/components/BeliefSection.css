@@ -1,19 +1,23 @@
 /* ---------- Belief section ---------- */
 
 .belief-section {
-  display: grid;
-  grid-template-columns: minmax(160px, 0.26fr) minmax(0, 1fr);
-  gap: clamp(35px, 6vw, 110px);
-  margin-top: clamp(28px, 4vw, 56px);
-  padding-top: clamp(44px, 5vw, 64px);
-  padding-bottom: clamp(64px, 8vw, 104px);
-  border-top: 1px solid rgba(77, 50, 27, 0.17);
+  margin-top: clamp(16px, 2.2vw, 28px);
+  margin-bottom: clamp(56px, 7vw, 96px);
+  padding: clamp(30px, 3.6vw, 48px) clamp(24px, 3.6vw, 46px);
+  border: 1px solid rgba(77, 50, 27, 0.11);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.88), rgba(250, 243, 232, 0.82));
+  box-shadow:
+    0 12px 30px rgba(66, 43, 25, 0.045),
+    0 2px 6px rgba(66, 43, 25, 0.025);
   scroll-margin-top: 110px;
 }
 
 .belief-label {
-  padding-top: 8px;
-  color: #9a6a44;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #8f6845;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.17em;
@@ -21,57 +25,79 @@
   white-space: nowrap;
 }
 
+.belief-label::after {
+  width: 42px;
+  height: 1px;
+  content: '';
+  background: rgba(143, 104, 69, 0.42);
+}
+
 .belief-statement {
-  max-width: 900px;
-  color: #332010;
+  max-width: 880px;
+  margin-top: clamp(18px, 2vw, 24px);
+  color: #1c140b;
   font-family: 'Manrope Variable', 'DM Sans Variable', sans-serif;
-  font-size: clamp(1.9rem, 3vw, 3rem);
-  font-weight: 540;
-  line-height: 1.18;
+  font-size: clamp(1.65rem, 2.5vw, 2.42rem);
+  font-weight: 760;
+  line-height: 1.16;
   letter-spacing: -0.04em;
 }
 
-.belief-statement strong {
-  color: #2a1608;
-  font-weight: 790;
+.belief-statement span {
+  display: block;
+}
+
+.belief-statement em {
+  color: #a97b38;
+  font-family: 'DM Sans Variable', 'DM Sans', sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .belief-note {
-  max-width: 590px;
-  margin-top: 22px;
-  color: #6b5743;
-  font-size: 16.5px;
+  max-width: 660px;
+  margin-top: clamp(14px, 1.6vw, 20px);
+  color: #5b4938;
+  font-size: clamp(15px, 1.12vw, 16.5px);
   font-weight: 450;
-  line-height: 1.6;
-  letter-spacing: -0.015em;
+  line-height: 1.56;
+  letter-spacing: -0.014em;
 }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
   .belief-section {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    margin-top: 20px;
-    padding-top: 38px;
-    padding-bottom: 62px;
-  }
-
-  .belief-label {
-    padding-top: 0;
+    margin-top: 18px;
+    margin-bottom: 52px;
+    padding: 28px 24px 30px;
   }
 
   .belief-statement {
-    font-size: clamp(1.85rem, 5vw, 2.6rem);
+    font-size: clamp(1.55rem, 4.2vw, 2.1rem);
+  }
+
+  .belief-statement span {
+    display: inline;
   }
 }
 
 @media (max-width: 640px) {
   .belief-section {
-    padding-bottom: 52px;
+    margin-bottom: 44px;
+    padding: 24px 20px 26px;
+    border-radius: 14px;
+  }
+
+  .belief-statement {
+    font-size: clamp(1.42rem, 6.2vw, 1.78rem);
+    line-height: 1.22;
   }
 
   .belief-note {
+    margin-top: 14px;
     font-size: 15px;
+    line-height: 1.55;
   }
 }

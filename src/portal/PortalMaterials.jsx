@@ -98,11 +98,19 @@ export function PortalMaterials({ student }) {
           {summaries.map(({ course, progress }) => {
             const pathItems = course.roles.length
               ? course.roles
-              : (course.projects ?? [])
-            const pathLabel = course.roles.length ? 'Role map' : 'Project map'
+              : course.projects?.length
+                ? course.projects
+                : course.topics
+            const pathLabel = course.roles.length
+              ? 'Role map'
+              : course.projects?.length
+                ? 'Project map'
+                : 'Academic track'
             const pathCount = course.roles.length
               ? `${course.roles.length} role paths`
-              : `${course.projects?.length ?? 0} project briefs`
+              : course.projects?.length
+                ? `${course.projects.length} project briefs`
+                : course.track
 
             return (
               <section className="shelf-course" key={course.slug}>
@@ -189,9 +197,9 @@ export function PortalMaterials({ student }) {
 
                     <Link
                       className="shelf-pack__link"
-                      href={`/portal/courses/${course.slug}#path`}
+                      href={`/portal/courses/${course.slug}`}
                     >
-                      See the full path
+                      Open full course
                       <ArrowRight />
                     </Link>
                   </div>

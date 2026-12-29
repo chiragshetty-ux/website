@@ -1,7 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/dm-sans/wght-italic.css'
 import '@fontsource-variable/manrope'
+import '@fontsource/playfair-display/latin-700-italic.css'
 import './index.css'
 import App from './App.jsx'
 

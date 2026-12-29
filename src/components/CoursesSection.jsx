@@ -18,13 +18,13 @@ export function CoursesSection() {
 
         <div className="courses-aside">
           <p className="courses-description">
-            A closer look at three of the six specialized career domains in our catalog.
-            Every domain pairs focused curriculum topics with practical work and potential
-            roles.
+            A closer look at three of our ten finalized courses across Engineering,
+            Management, BCA, and B.Pharm &amp; Life Sciences—each built around specialized
+            industry topics.
           </p>
 
           <Link className="courses-link" href="/courses">
-            Explore all six domains
+            Explore all ten courses
             <ArrowRight />
           </Link>
         </div>
@@ -51,7 +51,9 @@ export function CoursesSection() {
             </div>
 
             <div className="course-card__body">
-              <p className="course-card__category">Career domain {course.number}</p>
+              <p className="course-card__category">
+                {course.track} · {course.number}
+              </p>
 
               <h3 id={`course-${course.number}`}>{course.title}</h3>
 

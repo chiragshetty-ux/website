@@ -1,27 +1,10 @@
-import { courses } from './courses'
+import { courseTracks, courses } from './courses'
+
+export { courseTracks }
 
 // Course fees are intentionally not set here. No authoritative Yuvexa pricing
 // has been supplied, so the portal shows "Fee on request" rather than inventing
 // a number. Add confirmed fees before enabling real payments.
-export const courseTracks = [
-  {
-    id: 'ai-data',
-    label: 'AI & data',
-    slugs: [
-      'generative-ai-llm-engineering',
-      'ai-engineering',
-      'data-analytics-business-intelligence',
-    ],
-  },
-  { id: 'security', label: 'Security', slugs: ['cybersecurity-ethical-hacking'] },
-  {
-    id: 'marketing',
-    label: 'Marketing',
-    slugs: ['ai-powered-digital-marketing-growth'],
-  },
-  { id: 'systems', label: 'Systems', slugs: ['embedded-systems'] },
-]
-
 export const portalCourses = courses.map((course) => ({
   ...course,
   feeInr: null,

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import {
   ArrowRight,
+  ArrowUpRight,
   BriefcaseIcon,
   CodeIcon,
   LayersIcon,
@@ -56,14 +57,14 @@ export function HomePage() {
                 <div className="hero-copy">
                   <h1 className="hero-title" id="hero-title">
                     <span>Learn the Skills.</span>
-                    <span>Build the Proof.</span>
+                    <span className="hero-title__accent">Build the Proof.</span>
                     <span>Get Placed.</span>
                   </h1>
 
                   <p className="hero-description">
-                    Yuvexa helps students learn in-demand skills, build real projects,{' '}
-                    <br className="hero-description__break" />
-                    and get placement support from first interview to first offer.
+                    Yuvexa helps students master in-demand skills, build
+                    production-grade real-world projects, and secure top placement
+                    support&mdash;from first interview to first offer.
                   </p>
 
                   <div className="hero-ctas">
@@ -76,6 +77,7 @@ export function HomePage() {
                       href="/courses#catalog"
                     >
                       Explore Programs
+                      <ArrowUpRight className="button__arrow button__arrow--diag" />
                     </Link>
                   </div>
 

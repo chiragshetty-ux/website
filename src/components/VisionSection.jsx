@@ -48,7 +48,9 @@ export function VisionSection() {
         {pillars.map((pillar) => (
           <article className="vision-pillar" key={pillar.number}>
             <span className="vision-pillar__number">{pillar.number}</span>
-            <h3>{pillar.title}</h3>
+            <h3>
+              <span>{pillar.title}</span>
+            </h3>
             <p>{pillar.copy}</p>
           </article>
         ))}
